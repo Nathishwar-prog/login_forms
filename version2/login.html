@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Responsive Animated Login - Sign In</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Quicksand", sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            min-height: 100dvh; /* Dynamic viewport height for mobile */
+            background: #000;
+            overflow: hidden;
+            padding: 10px;
+        }
+
+        /* Animated Background - Optimized for all devices */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1px;
+            flex-wrap: wrap;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .background::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #000, #0f0, #000, #00ff41, #000);
+            animation: gradientMove 8s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes gradientMove {
+            0% { 
+                transform: translateY(-100%) rotate(0deg);
+                filter: hue-rotate(0deg);
+            }
+            50% {
+                filter: hue-rotate(180deg);
+            }
+            100% { 
+                transform: translateY(100%) rotate(360deg);
+                filter: hue-rotate(360deg);
+            }
+        }
+
+        .background span {
+            position: relative;
+            display: block;
+            background: #181818;
+            z-index: 2;
+            transition: all 0.3s ease;
+            border-radius: 1px;
+            cursor: pointer;
+        }
+
+        .background span:hover {
+            background: #0f0;
+            transform: scale(1.1) rotate(45deg);
+            box-shadow: 
+                0 0 15px #0f0,
+                0 0 30px #0f0,
+                0 0 45px #0f0;
+            border-radius: 50%;
+        }
+
+        .background span:nth-child(even):hover {
+            background: #00ff41;
+            box-shadow: 
+                0 0 15px #00ff41,
+                0 0 30px #00ff41,
+                0 0 45px #00ff41;
+        }
+
+        /* Main Container - Fully Responsive */
+        .login-container {
+            position: relative;
+            z-index: 1000;
+            width: 100%;
+            max-width: min(420px, calc(100vw - 20px));
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-form {
+            background: rgba(0, 0, 0, 0.95);
+            border-radius: clamp(15px, 4vw, 20px);
+            padding: clamp(30px, 8vw, 60px) clamp(20px, 6vw, 45px);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(15, 255, 0, 0.2);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.9),
+                0 0 100px rgba(15, 255, 0, 0.1),
+                inset 0 0 50px rgba(15, 255, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            width: 100%;
+        }
+
+        .login-form::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(15, 255, 0, 0.15), transparent);
+            transition: 0.8s;
+        }
+
+        .login-form:hover::before {
+            left: 100%;
+        }
+
+        .login-form::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(15, 255, 0, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Header - Responsive Typography */
+        .login-header {
+            text-align: center;
+            margin-bottom: clamp(30px, 8vw, 50px);
+            position: relative;
+        }
+
+        .login-header::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: clamp(40px, 15vw, 60px);
+            height: 3px;
+            background: linear-gradient(90deg, #0f0, #00ff41);
+            border-radius: 2px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                opacity: 0.7;
+                transform: translateX(-50%) scaleX(1);
+            }
+            50% { 
+                opacity: 1;
+                transform: translateX(-50%) scaleX(1.2);
+            }
+        }
+
+        .login-header h1 {
+            font-size: clamp(2rem, 8vw, 3rem);
+            color: #0f0;
+            text-transform: uppercase;
+            letter-spacing: clamp(1px, 0.5vw, 3px);
+            margin-bottom: 15px;
+            text-shadow: 
+                0 0 10px rgba(15, 255, 0, 0.8),
+                0 0 20px rgba(15, 255, 0, 0.5),
+                0 0 30px rgba(15, 255, 0, 0.3);
+            animation: textGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes textGlow {
+            from {
+                text-shadow: 
+                    0 0 10px rgba(15, 255, 0, 0.8),
+                    0 0 20px rgba(15, 255, 0, 0.5),
+                    0 0 30px rgba(15, 255, 0, 0.3);
+            }
+            to {
+                text-shadow: 
+                    0 0 20px rgba(15, 255, 0, 1),
+                    0 0 30px rgba(15, 255, 0, 0.7),
+                    0 0 40px rgba(15, 255, 0, 0.5);
+            }
+        }
+
+        .login-header p {
+            color: #aaa;
+            font-size: clamp(0.9rem, 3.5vw, 1.2rem);
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        /* Form Styles - Enhanced Mobile Support */
+        .form-group {
+            position: relative;
+            margin-bottom: clamp(20px, 5vw, 30px);
+        }
+
+        .form-group input {
+            width: 100%;
+            background: rgba(51, 51, 51, 0.9);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            outline: none;
+            padding: clamp(18px, 4vw, 22px) clamp(15px, 4vw, 20px) clamp(10px, 2.5vw, 12px);
+            border-radius: clamp(8px, 2vw, 12px);
+            color: #fff;
+            font-weight: 500;
+            font-size: clamp(1rem, 3vw, 1.15rem);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(5px);
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .form-group input:focus {
+            border-color: #0f0;
+            background: rgba(51, 51, 51, 1);
+            box-shadow: 
+                0 0 20px rgba(15, 255, 0, 0.4),
+                inset 0 0 10px rgba(15, 255, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-group label {
+            position: absolute;
+            left: clamp(15px, 4vw, 20px);
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            pointer-events: none;
+            background: transparent;
+            padding: 0 8px;
+            font-weight: 400;
+        }
+
+        .form-group input:focus ~ label,
+        .form-group input:valid ~ label {
+            top: -2px;
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+            color: #0f0;
+            background: rgba(0, 0, 0, 0.9);
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(15, 255, 0, 0.5);
+        }
+
+        /* Error Messages - Mobile Optimized */
+        .error-message {
+            color: #ff4757;
+            font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+            margin-top: 8px;
+            opacity: 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            word-wrap: break-word;
+        }
+
+        .error-message.show {
+            opacity: 1;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-3px); }
+            75% { transform: translateX(3px); }
+        }
+
+        .error-message::before {
+            content: '⚠';
+            color: #ff4757;
+            flex-shrink: 0;
+        }
+
+        /* Success Message - Responsive */
+        .success-message {
+            background: linear-gradient(135deg, rgba(15, 255, 0, 0.15), rgba(0, 255, 65, 0.1));
+            border: 1px solid #0f0;
+            color: #0f0;
+            padding: clamp(12px, 3vw, 18px);
+            border-radius: clamp(8px, 2vw, 12px);
+            margin-bottom: clamp(15px, 4vw, 25px);
+            text-align: center;
+            opacity: 0;
+            transition: all 0.4s ease;
+            font-weight: 500;
+            box-shadow: 0 0 20px rgba(15, 255, 0, 0.2);
+            font-size: clamp(0.9rem, 3vw, 1rem);
+            word-wrap: break-word;
+        }
+
+        .success-message.show {
+            opacity: 1;
+            animation: successPulse 0.6s ease-out;
+        }
+
+        @keyframes successPulse {
+            0% { transform: scale(0.95); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .success-message::before {
+            content: '✓ ';
+            margin-right: 8px;
+        }
+
+        /* Links - Mobile Friendly */
+        .form-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: clamp(20px, 5vw, 25px) 0 clamp(25px, 6vw, 35px);
+            gap: 15px;
+        }
+
+        .form-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: clamp(0.85rem, 2.5vw, 1rem);
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+            text-align: center;
+            word-wrap: break-word;
+            hyphens: auto;
+            min-height: 44px; /* Touch target size */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-links a:hover {
+            color: #0f0;
+            transform: translateY(-1px);
+        }
+
+        .form-links a.primary {
+            color: #0f0;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(15, 255, 0, 0.3);
+        }
+
+        .form-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #0f0, #00ff41);
+            transition: width 0.4s ease;
+            border-radius: 1px;
+        }
+
+        .form-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Submit Button - Touch Optimized */
+        .login-btn {
+            width: 100%;
+            padding: clamp(16px, 4vw, 18px);
+            background: linear-gradient(135deg, #0f0, #00ff41, #0f0);
+            background-size: 200% 200%;
+            border: none;
+            border-radius: clamp(8px, 2vw, 12px);
+            color: #000;
+            font-weight: 700;
+            font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+            letter-spacing: clamp(1px, 0.3vw, 2px);
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(15, 255, 0, 0.3);
+            animation: buttonGradient 3s ease-in-out infinite;
+            min-height: 48px; /* Touch target size */
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @keyframes buttonGradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .login-btn:hover,
+        .login-btn:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(15, 255, 0, 0.4);
+            background-size: 300% 300%;
+        }
+
+        .login-btn:active {
+            transform: translateY(0px);
+        }
+
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.6s;
+        }
+
+        .login-btn:hover::before {
+            left: 100%;
+        }
+
+        .login-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: clamp(18px, 4vw, 22px);
+            height: clamp(18px, 4vw, 22px);
+            border: 3px solid rgba(0, 0, 0, 0.3);
+            border-radius: 50%;
+            border-top-color: #000;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 12px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Remember Me - Touch Friendly */
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: clamp(15px, 4vw, 20px) 0;
+            color: #aaa;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: clamp(16px, 4vw, 18px);
+            height: clamp(16px, 4vw, 18px);
+            accent-color: #0f0;
+            cursor: pointer;
+            min-width: 16px;
+            min-height: 16px;
+        }
+
+        .remember-me label {
+            cursor: pointer;
+            transition: color 0.3s ease;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .remember-me:hover label {
+            color: #0f0;
+        }
+
+        /* Device-Specific Responsive Breakpoints */
+        
+        /* Large Desktop */
+        @media (min-width: 1440px) {
+            .background span {
+                width: calc(4vw - 2px);
+                height: calc(4vw - 2px);
+            }
+        }
+
+        /* Desktop */
+        @media (min-width: 1024px) and (max-width: 1439px) {
+            .background span {
+                width: calc(5vw - 2px);
+                height: calc(5vw - 2px);
+            }
+        }
+
+        /* Laptop */
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .background span {
+                width: calc(7vw - 2px);
+                height: calc(7vw - 2px);
+            }
+            
+            .login-container {
+                max-width: min(380px, calc(100vw - 40px));
+            }
+        }
+
+        /* Tablet */
+        @media (min-width: 481px) and (max-width: 767px) {
+            .background span {
+                width: calc(10vw - 2px);
+                height: calc(10vw - 2px);
+            }
+            
+            .login-container {
+                max-width: min(360px, calc(100vw - 30px));
+            }
+            
+            .form-links {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+        }
+
+        /* Mobile Landscape */
+        @media (min-width: 376px) and (max-width: 480px) and (orientation: landscape) {
+            body {
+                padding: 5px;
+            }
+            
+            .background span {
+                width: calc(8vw - 1px);
+                height: calc(8vw - 1px);
+            }
+            
+            .login-container {
+                max-width: min(340px, calc(100vw - 20px));
+            }
+            
+            .login-form {
+                padding: clamp(20px, 5vw, 30px) clamp(15px, 4vw, 25px);
+            }
+            
+            .login-header {
+                margin-bottom: 20px;
+            }
+            
+            .form-group {
+                margin-bottom: 15px;
+            }
+        }
+
+        /* Mobile Portrait */
+        @media (max-width: 480px) {
+            .background span {
+                width: calc(12vw - 1px);
+                height: calc(12vw - 1px);
+            }
+            
+            .login-container {
+                max-width: calc(100vw - 20px);
+                margin: 0 10px;
+            }
+            
+            .form-links {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .form-links a {
+                width: 100%;
+                padding: 12px 8px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Small Mobile */
+        @media (max-width: 375px) {
+            body {
+                padding: 5px;
+            }
+            
+            .background span {
+                width: calc(15vw - 1px);
+                height: calc(15vw - 1px);
+            }
+            
+            .login-container {
+                max-width: calc(100vw - 10px);
+                margin: 0 5px;
+            }
+            
+            .login-form {
+                padding: 20px 15px;
+                border-radius: 12px;
+            }
+        }
+
+        /* Very Small Mobile */
+        @media (max-width: 320px) {
+            .background span {
+                width: calc(20vw - 1px);
+                height: calc(20vw - 1px);
+            }
+            
+            .login-form {
+                padding: 18px 12px;
+            }
+        }
+
+        /* High DPI Displays */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .login-form {
+                border-width: 1px;
+            }
+        }
+
+        /* Focus visible for accessibility */
+        .login-btn:focus-visible,
+        .form-group input:focus-visible,
+        .form-links a:focus-visible,
+        .remember-me input:focus-visible {
+            outline: 2px solid #0f0;
+            outline-offset: 2px;
+        }
+
+        /* Reduced motion for accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .background span:hover {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: #000;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .background, .login-form::before, .login-form::after {
+                display: none;
+            }
+            
+            .login-form {
+                background: white;
+                color: black;
+                box-shadow: none;
+                border: 1px solid #000;
+            }
+            
+            .login-header h1 {
+                color: #000;
+                text-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background">
+        <!-- Background spans will be generated by JavaScript -->
+    </div>
+
+    <!-- Login Container -->
+    <div class="login-container">
+        <div class="login-form">
+            <!-- Success Message -->
+            <div class="success-message" id="successMessage"></div>
+            
+            <!-- Header -->
+            <div class="login-header">
+                <h1>Sign In</h1>
+                <p>Welcome back! Please enter your credentials</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" novalidate>
+                <div class="form-group">
+                    <input type="text" id="username" required autocomplete="username" inputmode="text">
+                    <label for="username">Username or Email</label>
+                    <div class="error-message" id="usernameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <input type="password" id="password" required autocomplete="current-password">
+                    <label for="password">Password</label>
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+
+                <div class="remember-me">
+                    <input type="checkbox" id="rememberMe">
+                    <label for="rememberMe">Remember me</label>
+                </div>
+
+                <div class="form-links">
+                    <a href="#" id="forgotPassword">Forgot Password?</a>
+                    <a href="#" class="primary" id="createAccount">Create New Account</a>
+                </div>
+
+                <button type="submit" class="login-btn" id="loginBtn">
+                    Sign In
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Device detection and optimization
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        const isTablet = /iPad|Android.*(?:Mobile|Tablet)/i.test(navigator.userAgent);
+        const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
+        // Generate optimized animated background based on device
+        function generateBackground() {
+            const background = document.querySelector('.background');
+            background.innerHTML = '';
+            
+            const screenArea = window.innerWidth * window.innerHeight;
+            const devicePixelRatio = window.devicePixelRatio || 1;
+            
+            // Optimize span count based on device performance
+            let spanSize, maxSpans;
+            
+            if (window.innerWidth < 376) {
+                // Very small mobile
+                spanSize = Math.pow(window.innerWidth * 0.2, 2);
+                maxSpans = 50;
+            } else if (window.innerWidth < 481) {
+                // Mobile
+                spanSize = Math.pow(window.innerWidth * 0.12, 2);
+                maxSpans = 80;
+            } else if (window.innerWidth < 768) {
+                // Large mobile/small tablet
+                spanSize = Math.pow(window.innerWidth * 0.1, 2);
+                maxSpans = 120;
+            } else if (window.innerWidth < 1024) {
+                // Tablet/small laptop
+                spanSize = Math.pow(window.innerWidth * 0.07, 2);
+                maxSpans = 200;
+            } else {
+                // Desktop
+                spanSize = Math.pow(window.innerWidth * 0.05, 2);
+                maxSpans = 400;
+            }
+            
+            // Further reduce for low-end devices
+            if (devicePixelRatio < 2 && isMobile) {
+                maxSpans = Math.floor(maxSpans * 0.7);
+            }
+            
+            const spanCount = Math.floor(screenArea / spanSize);
+            const finalSpanCount = Math.min(spanCount, maxSpans);
+            
+            // Calculate span dimensions
+            const spanWidth = Math.floor(Math.sqrt(screenArea / finalSpanCount));
+            const spansPerRow = Math.floor(window.innerWidth / spanWidth);
+            const actualSpanWidth = Math.floor(window.innerWidth / spansPerRow);
+            const actualSpanHeight = actualSpanWidth;
+            
+            for (let i = 0; i < finalSpanCount; i++) {
+                const span = document.createElement('span');
+                span.style.width = `${actualSpanWidth - 1}px`;
+                span.style.height = `${actualSpanHeight - 1}px`;
+                background.appendChild(span);
+                
+                // Add random delay for staggered animations
+                span.style.setProperty('--hover-delay', `${Math.random() * 0.5}s`);
+                
+                // Optimize hover effects for touch devices
+                if (isTouchDevice) {
+                    span.addEventListener('touchstart', function() {
+                        this.style.background = '#0f0';
+                        this.style.transform = 'scale(1.1)';
+                        setTimeout(() => {
+                            this.style.background = '#181818';
+                            this.style.transform = 'scale(1)';
+                        }, 300);
+                    }, { passive: true });
+                }
+            }
+        }
+
+        // Enhanced form validation with mobile considerations
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function validatePassword(password) {
+            return password.length >= 6;
+        }
+
+        function showError(fieldId, message) {
+            const errorElement = document.getElementById(fieldId + 'Error');
+            errorElement.textContent = message;
+            errorElement.classList.add('show');
+            
+            // Scroll error into view on mobile
+            if (isMobile) {
+                errorElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function hideError(fieldId) {
+            const errorElement = document.getElementById(fieldId + 'Error');
+            errorElement.classList.remove('show');
+        }
+
+        function showSuccess(message) {
+            const successElement = document.getElementById('successMessage');
+            successElement.textContent = message;
+            successElement.classList.add('show');
+            
+            // Auto-hide success message
+            setTimeout(() => {
+                successElement.classList.remove('show');
+            }, 5000);
+            
+            // Scroll to top on mobile to show success
+            if (isMobile) {
+                successElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Enhanced login form handling
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('loginBtn');
+            const rememberMe = document.getElementById('rememberMe').checked;
+            
+            // Clear previous errors
+            hideError('username');
+            hideError('password');
+            
+            let isValid = true;
+            
+            // Enhanced validation
+            if (!username) {
+                showError('username', 'Username or email is required');
+                isValid = false;
+            } else if (username.includes('@') && !validateEmail(username)) {
+                showError('username', 'Please enter a valid email address');
+                isValid = false;
+            } else if (!username.includes('@') && username.length < 3) {
+                showError('username', 'Username must be at least 3 characters');
+                isValid = false;
+            }
+            
+            // Password validation
+            if (!password) {
+                showError('password', 'Password is required');
+                isValid = false;
+            } else if (!validatePassword(password)) {
+                showError('password', 'Password must be at least 6 characters');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Show loading state
+                loginBtn.innerHTML = '<span class="loading"></span>Signing In...';
+                loginBtn.disabled = true;
+                
+                // Add haptic feedback on supported devices
+                if (navigator.vibrate && isTouchDevice) {
+                    navigator.vibrate(50);
+                }
+                
+                try {
+                    // Simulate API call with variable delay for different connections
+                    const delay = navigator.connection?.effectiveType === '4g' ? 1500 : 2500;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    
+                    // Demo login scenarios
+                    if (username.toLowerCase() === 'demo' && password === 'demo123') {
+                        showSuccess('Login successful! Welcome back, Demo User.');
+                        
+                        // Store remember me preference (memory only, no localStorage)
+                        if (rememberMe) {
+                            window.rememberedUser = username;
+                        }
+                        
+                        // Success haptic feedback
+                        if (navigator.vibrate && isTouchDevice) {
+                            navigator.vibrate([100, 50, 100]);
+                        }
+                        
+                        // Simulate redirect
+                        setTimeout(() => {
+                            showSuccess('Redirecting to dashboard...');
+                        }, 2000);
+                        
+                    } else if (username.toLowerCase() === 'admin' && password === 'admin123') {
+                        showSuccess('Admin login successful! Welcome back, Administrator.');
+                        
+                        if (navigator.vibrate && isTouchDevice) {
+                            navigator.vibrate([100, 50, 100]);
+                        }
+                        
+                    } else {
+                        // Simulate login failure
+                        showError('password', 'Invalid username or password');
+                        
+                        // Error haptic feedback
+                        if (navigator.vibrate && isTouchDevice) {
+                            navigator.vibrate([200, 100, 200]);
+                        }
+                    }
+                    
+                } catch (error) {
+                    showError('username', 'Login failed. Please try again.');
+                    
+                    if (navigator.vibrate && isTouchDevice) {
+                        navigator.vibrate([200, 100, 200]);
+                    }
+                }
+                
+                // Reset button
+                loginBtn.innerHTML = 'Sign In';
+                loginBtn.disabled = false;
+            }
+        });
+
+        // Enhanced real-time validation with debouncing
+        let validationTimeout;
+        
+        function debounceValidation(callback, delay) {
+            clearTimeout(validationTimeout);
+            validationTimeout = setTimeout(callback, delay);
+        }
+
+        document.getElementById('username').addEventListener('input', (e) => {
+            const value = e.target.value.trim();
+            debounceValidation(() => {
+                if (value && value.includes('@') && !validateEmail(value)) {
+                    showError('username', 'Please enter a valid email address');
+                } else if (value && !value.includes('@') && value.length < 3) {
+                    showError('username', 'Username must be at least 3 characters');
+                } else if (value) {
+                    hideError('username');
+                }
+            }, 500);
+        });
+
+        document.getElementById('password').addEventListener('input', (e) => {
+            const value = e.target.value;
+            debounceValidation(() => {
+                if (value && !validatePassword(value)) {
+                    showError('password', 'Password must be at least 6 characters');
+                } else if (value) {
+                    hideError('password');
+                }
+            }, 500);
+        });
+
+        // Enhanced link handling
+        document.getElementById('forgotPassword').addEventListener('click', (e) => {
+            e.preventDefault();
+            showSuccess('Password reset instructions sent to your email!');
+            
+            if (navigator.vibrate && isTouchDevice) {
+                navigator.vibrate(50);
+            }
+        });
+
+        document.getElementById('createAccount').addEventListener('click', (e) => {
+            e.preventDefault();
+            showSuccess('Redirecting to registration page...');
+            
+            if (navigator.vibrate && isTouchDevice) {
+                navigator.vibrate(50);
+            }
+        });
+
+        // Load remembered user from memory
+        window.addEventListener('load', () => {
+            if (window.rememberedUser) {
+                document.getElementById('username').value = window.rememberedUser;
+                document.getElementById('rememberMe').checked = true;
+            }
+        });
+
+        // Enhanced keyboard shortcuts with mobile consideration
+        document.addEventListener('keydown', (e) => {
+            // Skip shortcuts on mobile devices to avoid conflicts
+            if (isMobile) return;
+            
+            // Quick demo login with Ctrl+D
+            if (e.ctrlKey && e.key === 'd') {
+                e.preventDefault();
+                document.getElementById('username').value = 'demo';
+                document.getElementById('password').value = 'demo123';
+                showSuccess('Demo credentials filled! Press Enter to login.');
+            }
+            
+            // Quick admin login with Ctrl+Shift+A
+            if (e.ctrlKey && e.key === 'a' && e.shiftKey) {
+                e.preventDefault();
+                document.getElementById('username').value = 'admin';
+                document.getElementById('password').value = 'admin123';
+                showSuccess('Admin credentials filled! Press Enter to login.');
+            }
+        });
+
+        // Performance-optimized initialization
+        function initializeApp() {
+            generateBackground();
+            
+            // Add touch event optimizations
+            if (isTouchDevice) {
+                document.body.style.touchAction = 'manipulation';
+                document.addEventListener('touchstart', function() {}, { passive: true });
+            }
+            
+            // Optimize for different network conditions
+            if (navigator.connection) {
+                const connection = navigator.connection;
+                if (connection.effectiveType === '2g' || connection.saveData) {
+                    // Reduce animations for slow connections
+                    document.documentElement.style.setProperty('--animation-duration', '0.1s');
+                }
+            }
+        }
+
+        // Throttled resize handler for better performance
+        let resizeTimeout;
+        let isResizing = false;
+        
+        window.addEventListener('resize', () => {
+            if (!isResizing) {
+                isResizing = true;
+                requestAnimationFrame(() => {
+                    clearTimeout(resizeTimeout);
+                    resizeTimeout = setTimeout(() => {
+                        generateBackground();
+                        isResizing = false;
+                    }, 150);
+                });
+            }
+        });
+
+        // Optimized orientation change handling
+        window.addEventListener('orientationchange', () => {
+            setTimeout(() => {
+                generateBackground();
+            }, 300);
+        });
+
+        // Enhanced mouse move effect with throttling
+        let mouseMoveTimeout;
+        const backgroundElement = document.querySelector('.background');
+        
+        if (!isTouchDevice) {
+            document.addEventListener('mousemove', (e) => {
+                if (!mouseMoveTimeout) {
+                    mouseMoveTimeout = setTimeout(() => {
+                        const mouseX = (e.clientX / window.innerWidth - 0.5) * 20;
+                        const mouseY = (e.clientY / window.innerHeight - 0.5) * 20;
+                        
+                        backgroundElement.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+                        mouseMoveTimeout = null;
+                    }, 16); // ~60fps
+                }
+            });
+        }
+
+        // Accessibility enhancements
+        function enhanceAccessibility() {
+            // Add ARIA labels
+            document.getElementById('username').setAttribute('aria-describedby', 'usernameError');
+            document.getElementById('password').setAttribute('aria-describedby', 'passwordError');
+            
+            // Add role for success/error messages
+            document.getElementById('successMessage').setAttribute('role', 'alert');
+            document.getElementById('usernameError').setAttribute('role', 'alert');
+            document.getElementById('passwordError').setAttribute('role', 'alert');
+            
+            // Enhanced focus management
+            const formElements = document.querySelectorAll('input, button, a');
+            formElements.forEach((element, index) => {
+                element.setAttribute('tabindex', index + 1);
+            });
+        }
+
+        // Viewport height fix for mobile browsers
+        function setViewportHeight() {
+            const vh = window.innerHeight * 0.01;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+        }
+
+        window.addEventListener('resize', setViewportHeight);
+        setViewportHeight();
+
+        // Initialize everything
+        initializeApp();
+        enhanceAccessibility();
+
+        // Console info with device-specific information
+        console.log(`
+    🚀 Fully Responsive Animated Login Page
+    =======================================
+    
+    Device Info:
+    • Type: ${isMobile ? 'Mobile' : isTablet ? 'Tablet' : 'Desktop'}
+    • Touch: ${isTouchDevice ? 'Yes' : 'No'}
+    • Screen: ${window.innerWidth}x${window.innerHeight}
+    • Pixel Ratio: ${window.devicePixelRatio || 1}
+    • Connection: ${navigator.connection?.effectiveType || 'Unknown'}
+    
+    Demo Credentials:
+    • Username: demo | Password: demo123
+    • Username: admin | Password: admin123
+    
+    ${!isMobile ? `Keyboard Shortcuts:
+    • Ctrl+D: Fill demo credentials
+    • Ctrl+Shift+A: Fill admin credentials` : 'Touch optimized for mobile devices'}
+    
+    Features:
+    ✓ Fully responsive design (320px to 4K+)
+    ✓ Device-optimized performance
+    ✓ Touch-friendly interface
+    ✓ Haptic feedback (supported devices)
+    ✓ Network-aware loading
+    ✓ Accessibility enhanced
+    ✓ Memory-based state management
+        `);
+    </script>
+</body>
+</html>
